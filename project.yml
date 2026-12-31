@@ -1,0 +1,40 @@
+# xcodegen spec: `xcodegen` writes OMLXBar.xcodeproj (gitignored); build.sh builds it with xcodebuild.
+# Xcode is needed only for signing: automatic signing makes the development provisioning profile and app ID
+# entitlements that chronod wants before it lists a widget in the gallery.
+name: OMLXBar
+options:
+  bundleIdPrefix: com.hainesy
+  deploymentTarget: { macOS: "14.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM} # from local.env
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "0.5.0"
+    CURRENT_PROJECT_VERSION: "2"
+targets:
+  OMLXBar:
+    type: application
+    platform: macOS
+    sources: [Sources/OMLXBar, Sources/Shared, Resources/Assets.xcassets]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: com.hainesy.omlx-bar
+        PRODUCT_NAME: oMLX Bar
+        EXECUTABLE_NAME: OMLXBar
+        INFOPLIST_FILE: Resources/Info.plist
+    dependencies:
+      - target: OMLXWidget
+  OMLXWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Sources/Widget, Sources/Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hainesy.omlx-bar.widget
+        PRODUCT_NAME: OMLXWidget
+        INFOPLIST_FILE: Resources/Widget-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/Widget.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES

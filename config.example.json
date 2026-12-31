@@ -1,0 +1,15 @@
+{
+  "name": "Mac Studio",
+  "launchdLabel": "com.example.omlx-server",
+  "homeAssistant": {
+    "url": "http://homeassistant.local:8123",
+    "entity": "sensor.mac_studio_power",
+    "tokenService": "omlx-bar-home-assistant"
+  },
+  "machines": {
+    "192.168.1.20": { "kind": "mac", "name": "MacBook", "ssh": "me@macbook.local" },
+    "192.168.1.30": { "kind": "docker", "name": "docker-host", "ssh": "root@192.168.1.30" },
+    "192.168.1.40": { "kind": "named", "name": "Gaming PC" },
+    "192.168.1.50": { "kind": "proxy" }
+  }
+}
