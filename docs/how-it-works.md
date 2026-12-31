@@ -12,7 +12,7 @@ Home Assistant ───┘                       └─> 127.0.0.1:47823 ──
 - The API key is the one saved in the preferences (kept in the keychain), else the one in `~/.omlx/settings.json`.
 - The widget is sandboxed and a free developer team cannot use app groups, so it reads the app's snapshot from a
   loopback-only listener on port 47823. Its unload button posts to `/unload` there.
-- Any local process can read that snapshot. It holds the model, the figures and the recent callers, never the API key.
+- Any local process can read that snapshot. It holds the model, the figures and the current callers, never the history or the API key.
   The listener refuses any `Host` other than `127.0.0.1:47823` or `localhost:47823`, and `/unload` needs a
   per-launch token.
 - macOS rations widget reloads. The app asks for one when the state changes, and at most once a minute when only the
