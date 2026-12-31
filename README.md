@@ -30,8 +30,22 @@ script or container that called.
 
 ## Install
 
-You need macOS 14 or later, oMLX on its default port (8000) on the same Mac, Xcode, and
-[XcodeGen](https://github.com/yonaskolb/XcodeGen). There is no prebuilt download, so you build it yourself:
+You need a Mac with Apple silicon, macOS 14 or later, and oMLX on its default port (8000) on the same Mac.
+
+1. Download the zip from the [latest release](https://github.com/markhaines/omlx-bar/releases/latest) and unzip it.
+2. Move `oMLX Bar.app` to Applications and open it. macOS blocks it the first time, because the app is not notarised
+   by Apple.
+3. Open System Settings > Privacy & Security, scroll down and click "Open Anyway".
+
+If you prefer the terminal, this does the same as step 3:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/oMLX Bar.app"
+```
+
+### Build It Yourself
+
+You need Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
 ```bash
 brew install xcodegen
@@ -40,11 +54,9 @@ cd omlx-bar
 ./build.sh --install
 ```
 
-This installs `/Applications/oMLX Bar.app` and opens it.
-
-The widget has been tested with a development certificate, and a free Apple developer account is enough. Sign in to
-Xcode with it, then copy `local.env.example` to `local.env` and add your team ID before you build. Without a team ID the
-build is ad-hoc signed, and the widget may not appear in Edit Widgets.
+This installs `/Applications/oMLX Bar.app` and opens it. To sign with your own certificate, copy `local.env.example` to
+`local.env` and add your team ID first. A free Apple developer account is enough. Try this if the widget is missing
+from Edit Widgets.
 
 If Xcode says the bundle ID is taken, replace `com.hainesy` in `project.yml` and
 `Resources/` with your own.
@@ -55,7 +67,8 @@ The app works with no configuration. For the extras, copy the example and edit i
 
 ```bash
 mkdir -p ~/Library/Application\ Support/oMLX\ Bar
-cp config.example.json ~/Library/Application\ Support/oMLX\ Bar/config.json
+curl -fsSL https://raw.githubusercontent.com/markhaines/omlx-bar/main/config.example.json \
+  -o ~/Library/Application\ Support/oMLX\ Bar/config.json
 ```
 
 Every setting is optional, so delete the ones you don't need.
